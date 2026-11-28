@@ -1,0 +1,45 @@
+# Pipeline d'intégration continue.
+# Déclenché à chaque push sur main et à chaque pull request.
+# Les étapes s'exécutent dans l'ordre ; la première qui échoue arrête le pipeline
+# et le marque en échec, ce qui bloque la fusion si la branche main est protégée.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    name: Formatage, lint, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 1. Installer les dépendances
+        run: npm ci
+
+      - name: 2. Vérifier le formatage (Prettier)
+        run: npm run format:check
+
+      - name: 3. Analyse statique (ESLint, dont la règle de dépendance du coeur)
+        run: npm run lint
+
+      - name: 4. Tests (domaine, cas d'utilisation, HTTP, interface, architecture)
+        run: npm test
+
+      - name: 5. Build (vérification des types TypeScript + compilation de l'interface)
+        run: npm run build
