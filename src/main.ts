@@ -6,7 +6,7 @@ import { createHttpApp } from './adapters/http/app';
 import { buildContainer } from './composition';
 import { seedDemoData } from './seed';
 
-const port = Number(process.env.PORT ?? 3000);
+const port = Number(process.env.PORT ?? 4000);
 const demo = process.env.DEMO !== 'false';
 const latencyMs = Number(process.env.LATENCY_MS ?? 300);
 
@@ -23,6 +23,15 @@ const app = createHttpApp({
   staticDir: existsSync(staticDir) ? staticDir : undefined,
 });
 
-app.listen(port, () => {
+const server = app.listen(port, () => {
   console.log(`API prête sur http://localhost:${port}/api (démo : ${demo ? 'oui' : 'non'})`);
+});
+server.on('error', (error: NodeJS.ErrnoException) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(
+      `Le port ${port} est déjà utilisé par un autre programme. Relancez avec PORT=<autre port>.`,
+    );
+    process.exit(1);
+  }
+  throw error;
 });

@@ -22,17 +22,17 @@ Prérequis : Node.js 22 ou plus récent.
 
 ```bash
 npm install
-npm run dev        # API sur http://localhost:3000, interface sur http://localhost:5173
+npm run dev        # API sur http://localhost:4000, interface sur http://localhost:5173
 ```
 
 Ouvrir http://localhost:5173 et choisir un utilisateur dans « Connecté en tant que ».
 Des demandes d'exemple sont créées au démarrage.
 
-Version compilée : `npm run build && npm start` sert l'interface et l'API sur le port 3000.
+Version compilée : `npm run build && npm start` sert l'interface et l'API sur http://localhost:4000.
 
 | Variable     | Défaut | Effet                                                           |
 | ------------ | ------ | --------------------------------------------------------------- |
-| `PORT`       | 3000   | Port de l'API                                                   |
+| `PORT`       | 4000   | Port de l'API                                                   |
 | `DEMO`       | true   | Données d'exemple et routes `/api/_demo` (simulation de panne)  |
 | `LATENCY_MS` | 300    | Latence simulée du stockage (pour voir les états de chargement) |
 
