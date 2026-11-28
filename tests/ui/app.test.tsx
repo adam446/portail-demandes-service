@@ -61,7 +61,7 @@ describe('Interface : affichage des erreurs', () => {
     expect(alert).toHaveTextContent('Service indisponible');
 
     await userEvent.click(within(alert).getByRole('button', { name: 'Réessayer' }));
-    expect(await screen.findByText(/REQ-1001 — VPN/)).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /VPN.*REQ-1001/ })).toBeInTheDocument();
   });
 
   it('affiche l’état de chargement pendant la requête', async () => {

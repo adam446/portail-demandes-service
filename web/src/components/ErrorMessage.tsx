@@ -5,44 +5,40 @@ interface Props {
   onRetry?: () => void;
 }
 
+function describe(error: ApiError): { tone: string; icon: string; title: string } {
+  switch (error.status) {
+    case 403:
+      return { tone: 'forbidden', icon: '⛔', title: 'Accès refusé.' };
+    case 401:
+      return { tone: 'forbidden', icon: '🔒', title: 'Non identifié.' };
+    case 503:
+    case 0:
+      return { tone: 'unavailable', icon: '📡', title: 'Service indisponible.' };
+    case 404:
+      return { tone: 'neutral', icon: '🔍', title: 'Introuvable.' };
+    default:
+      return { tone: 'danger', icon: '⚠️', title: 'Action refusée.' };
+  }
+}
+
 /** Affiche une erreur de façon compréhensible selon sa nature. */
 export function ErrorMessage({ error, onRetry }: Props) {
-  if (error.status === 403) {
-    return (
-      <div role="alert" className="alert alert-forbidden">
-        <strong>Accès refusé.</strong> {error.message}
-      </div>
-    );
-  }
-  if (error.status === 401) {
-    return (
-      <div role="alert" className="alert alert-forbidden">
-        <strong>Non identifié.</strong> {error.message}
-      </div>
-    );
-  }
-  if (error.status === 503 || error.status === 0) {
-    return (
-      <div role="alert" className="alert alert-unavailable">
-        <strong>Service indisponible.</strong> {error.message}
-        {onRetry && (
-          <button type="button" onClick={onRetry}>
-            Réessayer
-          </button>
-        )}
-      </div>
-    );
-  }
-  if (error.status === 404) {
-    return (
-      <div role="alert" className="alert">
-        <strong>Introuvable.</strong> {error.message}
-      </div>
-    );
-  }
+  const { tone, icon, title } = describe(error);
+  const canRetry = onRetry && (error.status === 503 || error.status === 0);
+
   return (
-    <div role="alert" className="alert">
-      <strong>Action refusée.</strong> {error.message}
+    <div role="alert" className={`alert alert-${tone}`}>
+      <span className="alert-icon" aria-hidden="true">
+        {icon}
+      </span>
+      <p className="alert-text">
+        <strong>{title}</strong> {error.message}
+      </p>
+      {canRetry && (
+        <button type="button" className="btn btn-small btn-ghost" onClick={onRetry}>
+          Réessayer
+        </button>
+      )}
     </div>
   );
 }

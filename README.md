@@ -7,6 +7,8 @@ pour créer, consulter et traiter des demandes de service. Il est construit en
 **architecture hexagonale** (ports et adaptateurs) en TypeScript : Express pour l'API,
 React pour l'interface, Vitest pour les tests.
 
+![Interface du portail](docs/captures/interface.png)
+
 | Document                                                     | Livrable                |
 | ------------------------------------------------------------ | ----------------------- |
 | [docs/fiche-conception.md](docs/fiche-conception.md)         | 1. Fiche de conception  |

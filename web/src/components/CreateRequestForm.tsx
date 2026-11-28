@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import type { ApiClient, Category, RequestView } from '../api';
-import { CATEGORY_LABELS } from '../labels';
+import { CATEGORY_ICONS, CATEGORY_LABELS } from '../labels';
 import { useCommand } from '../use-command';
 import { ErrorMessage } from './ErrorMessage';
 
@@ -30,26 +30,38 @@ export function CreateRequestForm({ api, actorId, onCreated }: Props) {
 
   return (
     <form className="card" onSubmit={submit} aria-label="Nouvelle demande">
-      <h2>Nouvelle demande</h2>
-      <label>
-        Titre
-        <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} />
+      <div className="card-header">
+        <h2>Nouvelle demande</h2>
+      </div>
+      <label className="field">
+        <span>Titre</span>
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          maxLength={200}
+          placeholder="Ex. Le VPN ne se connecte pas"
+        />
       </label>
-      <label>
-        Description
-        <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
+      <label className="field">
+        <span>Description</span>
+        <textarea
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          rows={3}
+          placeholder="Décrivez le problème ou le besoin"
+        />
       </label>
-      <label>
-        Catégorie
+      <label className="field">
+        <span>Catégorie</span>
         <select value={category} onChange={(e) => setCategory(e.target.value as Category)}>
           {Object.entries(CATEGORY_LABELS).map(([value, label]) => (
             <option key={value} value={value}>
-              {label}
+              {CATEGORY_ICONS[value as Category]} {label}
             </option>
           ))}
         </select>
       </label>
-      <button type="submit" disabled={pending}>
+      <button type="submit" className="btn btn-primary btn-block" disabled={pending}>
         {pending ? 'Envoi…' : 'Créer la demande'}
       </button>
       {command.state.status === 'error' && (
