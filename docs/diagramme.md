@@ -48,14 +48,14 @@ flowchart TB
   UC --> IDEM
   UC --> SR
   UC --> P1 & P2 & P3 & P4
-  P3 -.implémenté par.-> PERS
-  P1 -.implémenté par.-> PERS
-  P2 -.implémenté par.-> PERS
-  P4 -.implémenté par.-> DIR
+  P3 -. implémenté par .-> PERS
+  P1 -. implémenté par .-> PERS
+  P2 -. implémenté par .-> PERS
+  P4 -. implémenté par .-> DIR
   PERS --> TABLES
-  COMP -.assemble.-> HTTP
-  COMP -.assemble.-> APP
-  COMP -.assemble.-> PERS
+  COMP -. assemble .-> HTTP
+  COMP -. assemble .-> APP
+  COMP -. assemble .-> PERS
 
   FAIL["EN CAS D'ÉCHEC<br/>1. l'adaptateur lève DependencyUnavailableError<br/>2. UnitOfWork annule tout (rollback), la clé n'est pas mémorisée<br/>3. l'adaptateur HTTP répond 503 + Retry-After<br/>4. l'interface affiche « Service indisponible » + Réessayer (même clé)"]
   PERS -. panne .-> FAIL
