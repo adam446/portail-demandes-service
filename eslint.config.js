@@ -21,6 +21,9 @@ export default tseslint.config(
     languageOptions: {
       globals: { ...globals.node, ...globals.browser },
     },
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
   },
   {
     files: ['src/domain/**/*.ts', 'src/application/**/*.ts'],
@@ -44,8 +47,14 @@ export default tseslint.config(
         {
           paths: FORBIDDEN_IN_CORE,
           patterns: [
-            { group: ['**/adapters/**'], message: 'Le domaine ne doit pas importer un adaptateur.' },
-            { group: ['**/application/**'], message: 'Le domaine ne connaît pas les cas d’utilisation.' },
+            {
+              group: ['**/adapters/**'],
+              message: 'Le domaine ne doit pas importer un adaptateur.',
+            },
+            {
+              group: ['**/application/**'],
+              message: 'Le domaine ne connaît pas les cas d’utilisation.',
+            },
           ],
         },
       ],
