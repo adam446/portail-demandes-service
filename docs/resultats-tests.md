@@ -1,6 +1,6 @@
 # Résultats des tests
 
-Exécution : 2026-11-28 · commit `ead5f9b` · commande `npm test` (Vitest)
+Exécution : 2026-11-28 · version `v1.1.0` · commande `npm test` (Vitest)
 
 **77 / 77 tests réussis, 0 échec**, répartis dans 5 fichiers.
 
