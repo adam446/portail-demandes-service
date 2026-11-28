@@ -1,11 +1,11 @@
 # ADR 0001 : gestion de l'idempotence des commandes
 
-| Champ                     | Valeur                                                   |
-| ------------------------- | -------------------------------------------------------- |
-| Statut                    | **Proposé** (en attente d'approbation)                   |
-| Date                      | 2026-11-28                                               |
-| Auteur                    | _Adam Bouatay_                                           |
-| Responsable d'approbation | _[nom de l'enseignant]_, architecte responsable du cours |
+| Champ                     | Valeur                                               |
+| ------------------------- | ---------------------------------------------------- |
+| Statut                    | **Proposé** (en attente d'approbation)               |
+| Date                      | 2026-11-28                                           |
+| Auteur                    | _Adam Bouatay_                                       |
+| Responsable d'approbation | Architecte principal de l'organisation (rôle fictif) |
 
 ## Contexte
 
