@@ -61,7 +61,7 @@ export interface NewServiceRequest {
 const ALLOWED_TRANSITIONS: Readonly<Record<Status, readonly Status[]>> = {
   NEW: [],
   ASSIGNED: ['IN_PROGRESS'],
-  IN_PROGRESS: ['RESOLVED'],
+  IN_PROGRESS: ['RESOLVED', 'CLOSED'],
   RESOLVED: ['IN_PROGRESS', 'CLOSED'],
   CLOSED: [],
 };
@@ -156,13 +156,6 @@ export function changeServiceRequestStatus(
       request.status,
       newStatus,
       'la demande doit être affectée avant de passer à IN_PROGRESS',
-    );
-  }
-  if (newStatus === 'CLOSED' && request.status !== 'RESOLVED') {
-    throw new InvalidTransitionError(
-      request.status,
-      newStatus,
-      'la demande doit être RESOLVED avant de passer à CLOSED',
     );
   }
   if (!canTransition(request.status, newStatus)) {
