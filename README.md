@@ -1,5 +1,7 @@
 # Portail de demandes de service
 
+[![CI](https://github.com/adam446/portail-demandes-service/actions/workflows/ci.yml/badge.svg)](https://github.com/adam446/portail-demandes-service/actions/workflows/ci.yml)
+
 TP « Standards de développement et gouvernance d'architecture ». C'est un petit module
 pour créer, consulter et traiter des demandes de service. Il est construit en
 **architecture hexagonale** (ports et adaptateurs) en TypeScript : Express pour l'API,
@@ -11,7 +13,7 @@ React pour l'interface, Vitest pour les tests.
 | [docs/diagramme.md](docs/diagramme.md)                       | Diagramme de frontières |
 | [docs/contrats.md](docs/contrats.md)                         | 2. Contrats             |
 | `src/`, `web/`                                               | 3. Implémentation       |
-| `tests/` (voir [plus bas](#tests))                           | 4. Vérification         |
+| `tests/`, [docs/resultats-tests.md](docs/resultats-tests.md) | 4. Vérification         |
 | [docs/adr/0001-idempotence.md](docs/adr/0001-idempotence.md) | 5. ADR                  |
 | [Guide de démonstration](#démonstration)                     | 6. Démonstration        |
 | `.github/workflows/ci.yml` + [Pipeline CI](#pipeline-ci)     | 7. Versionnement et CI  |
@@ -76,6 +78,8 @@ Pour passer à PostgreSQL, il suffit d'écrire un adaptateur qui implémente
 
 ## Tests
 
+Résultats enregistrés : [docs/resultats-tests.md](docs/resultats-tests.md) (77 / 77 réussis).
+
 | Exigence de l'énoncé              | Test(s)                                                                                                               |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Création valide                   | `tests/domain` « crée une demande valide… », `tests/application` « création valide… », `tests/adapters/http` « 201… » |
@@ -125,8 +129,11 @@ Fichier : [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (GitHub Actions
 - **Git et CI :** Git **conserve les versions** (historique, auteurs, différences),
   sans rien vérifier. Le service CI **exécute les vérifications** sur chaque nouvelle
   version, dans une machine propre, sans rien conserver d'autre que les résultats.
-- **Preuve d'exécution :** onglet _Actions_ du dépôt GitHub, avec une capture ou un
-  lien vers une exécution verte.
+- **Preuve d'exécution :** le badge CI en haut de ce README affiche l'état de la
+  dernière exécution sur `main`. L'historique complet est dans l'onglet
+  [Actions](https://github.com/adam446/portail-demandes-service/actions/workflows/ci.yml).
+  Exemple d'exécution réussie (les 5 étapes au vert) :
+  https://github.com/adam446/portail-demandes-service/actions/runs/46160491537
 - **Déploiement proposé (facultatif) :** après une CI verte sur `main`, une étape
   construirait une image Docker et la déploierait sur un environnement de test.
   Elle n'est pas faite dans ce TP.
