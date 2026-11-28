@@ -125,9 +125,19 @@ Fichier : [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (GitHub Actions
   statique (ESLint), tests (Vitest), build (types TypeScript et compilation de
   l'interface).
 - **Blocage d'une modification défectueuse :** chaque étape renvoie un code d'erreur
-  si elle échoue. Le pipeline s'arrête alors et passe au rouge. Avec une règle de
-  protection sur `main` (_Settings → Branches → Require status checks to pass_), une
-  pull request en échec **ne peut pas être fusionnée**.
+  si elle échoue. Le pipeline s'arrête alors et passe au rouge. La branche `main` est
+  **protégée** sur GitHub :
+  - toute modification passe par une pull request, administrateur compris;
+  - la vérification CI « Formatage, lint, tests, build » doit être verte, sur une
+    branche à jour avec `main`, avant la fusion;
+  - le force push et la suppression de `main` sont interdits.
+- **Preuve que la CI bloque une régression :** la
+  [pull request #1](https://github.com/adam446/portail-demandes-service/pull/1)
+  introduit volontairement une régression : elle permet de fermer une demande
+  `IN_PROGRESS`. La CI
+  [échoue à l'étape « 4. Tests »](https://github.com/adam446/portail-demandes-service/actions/runs/46162712612),
+  le build n'est pas exécuté et GitHub bloque la fusion. La pull request a été fermée
+  sans être fusionnée.
 - **Git et CI :** Git **conserve les versions** (historique, auteurs, différences),
   sans rien vérifier. Le service CI **exécute les vérifications** sur chaque nouvelle
   version, dans une machine propre, sans rien conserver d'autre que les résultats.
