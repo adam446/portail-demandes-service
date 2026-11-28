@@ -4,7 +4,7 @@
 | ------------------------- | -------------------------------------------------------- |
 | Statut                    | **Proposé** (en attente d'approbation)                   |
 | Date                      | 2026-11-28                                               |
-| Auteur                    | _[ton nom]_                                              |
+| Auteur                    | _Adam Bouatay_                                           |
 | Responsable d'approbation | _[nom de l'enseignant]_, architecte responsable du cours |
 
 ## Contexte

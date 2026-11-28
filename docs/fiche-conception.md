@@ -1,6 +1,6 @@
 # Fiche de conception : portail de demandes de service
 
-_Auteur : [ton nom] · Date : 2026-11-28 · Version 1.0_
+_Auteur : Adam Bouatay · Date : 2026-11-28 · Version 1.0_
 
 ## 1. Contexte et utilisateurs
 
