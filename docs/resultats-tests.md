@@ -1,6 +1,6 @@
 # Résultats des tests
 
-Exécution : 2026-11-28 · version `v1.1.1` · commande `npm test` (Vitest)
+Exécution : 2026-11-29 · version `v1.1.3` · commande `npm test` (Vitest)
 
 **77 / 77 tests réussis, 0 échec**, répartis dans 5 fichiers.
 
