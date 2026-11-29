@@ -20,6 +20,8 @@ React pour l'interface, Vitest pour les tests.
 | [Guide de démonstration](#démonstration)                     | 6. Démonstration        |
 | `.github/workflows/ci.yml` + [Pipeline CI](#pipeline-ci)     | 7. Versionnement et CI  |
 
+Versions PDF des documents (mêmes contenus que les fichiers Markdown) : [docs/pdf/](docs/pdf/).
+
 ## Démarrer
 
 Prérequis : Node.js 22 ou plus récent.

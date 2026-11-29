@@ -5,3 +5,4 @@ coverage/
 .DS_Store
 # Énoncé fourni par l'enseignant (non versionné)
 *.pdf
+!docs/pdf/*.pdf
