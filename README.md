@@ -74,6 +74,7 @@ docs/                      Fiche, diagramme, contrats, ADR
 ```
 
 Règle de dépendance : `adapters → application → domain`. Le domaine ne dépend de rien.
+Détail fichier par fichier et où chercher pour une modification : [docs/structure-du-code.md](docs/structure-du-code.md).
 Pour passer à PostgreSQL, il suffit d'écrire un adaptateur qui implémente
 `RequestRepository`, `IdempotencyStore` et `UnitOfWork`, puis de le brancher dans
 `composition.ts`.
